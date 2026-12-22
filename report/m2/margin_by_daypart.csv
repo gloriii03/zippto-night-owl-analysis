@@ -1,0 +1,3 @@
+daypart,orders_cnt,aov_gmv,avg_net_rev,avg_rider_cost,avg_pkg_cost,avg_store_cost,cm_per_order,total_cm_inr
+Day (04-24),144383,575.3,138.99,34.81,7.0,0.0,97.17,14030313.76
+Night (00-04),29343,475.08,113.71,58.0,7.0,70.23,-21.52,-631513.43
