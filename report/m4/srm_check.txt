@@ -1,0 +1,1 @@
+SRM check: free_delivery=21,098, control=20,902, share=50.2333%, chi2=0.9147, p=0.3389

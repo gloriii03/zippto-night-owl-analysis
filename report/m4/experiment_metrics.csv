@@ -1,0 +1,7 @@
+metric,free_delivery,control,diff,pct_lift,ci95_low,ci95_high,p_value
+conversion_any_order,0.895,0.8946,0.0004,0.05,-0.0055,0.0063,0.890895
+conversion_night_order,0.2153,0.2118,0.0035,1.67,-0.0043,0.0114,0.377278
+night_orders_per_user,0.7467,0.6501,0.0966,14.85,0.067,0.1262,1.66098e-10
+night_gmv_per_user,355.0855,308.5141,46.5714,15.1,32.0307,61.1121,3.47328e-10
+night_cm_per_user,-24.5768,-5.4058,-19.1711,354.64,-20.5,-17.8422,4.88099e-174
+night_aov_per_buyer,473.89,474.34,-0.45,-0.09,-6.45,5.56,0.884462
