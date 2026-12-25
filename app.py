@@ -139,7 +139,17 @@ def load_data(orders_file: str, exp_file: str) -> pd.DataFrame:
 
     df = con.execute(f"""
         SELECT
-            TRIM(city_clean) AS city,
+            CASE LOWER(TRIM(city_clean))
+                WHEN 'blr' THEN 'Bengaluru'
+                WHEN 'bangalore' THEN 'Bengaluru'
+                WHEN 'bengaluru' THEN 'Bengaluru'
+                WHEN 'hyd' THEN 'Hyderabad'
+                WHEN 'hyderabad' THEN 'Hyderabad'
+                WHEN 'gurgaon' THEN 'Gurugram'
+                WHEN 'gurugram' THEN 'Gurugram'
+                WHEN 'mumbai' THEN 'Mumbai'
+                ELSE INITCAP(TRIM(city_clean))
+            END AS city,
             CASE WHEN TRY_CAST(order_hour_ist AS INT) BETWEEN 0 AND 3 THEN 'Night (00-04)' ELSE 'Day (04-24)' END AS hour_band,
             TRY_CAST(order_hour_ist AS INT) AS order_hour,
             CAST(DATE_TRUNC('week', CAST(created_at_ist AS DATE)) AS DATE) AS week_start,
@@ -325,7 +335,7 @@ with tab_overview:
             template="plotly_white",
             legend_title_text="Margin Tier",
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
-            margin=dict(t=70, b=20, l=10, r=60),
+            margin=dict(t=90, b=20, l=10, r=65),
             height=400,
         )
         st.plotly_chart(fig_city, width="stretch")
