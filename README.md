@@ -4,8 +4,7 @@
 [![Final Report](https://img.shields.io/badge/Google_Drive-Final_Report_PDF-4285F4?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/172Bu2-UKSEI65mLmX1VjS-Y7487lcKbN/view?usp=drive_link)
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![DuckDB](https://img.shields.io/badge/DuckDB-Parquet_Pipeline-FFF000?style=for-the-badge&logo=duckdb&logoColor=black)
-
-**Author:** Sumit Singh (`gloriii03`)  
+ 
 **Scope:** 16-week operational audit, post-launch Night Owl (`00:00–04:00` IST) unit economics, A/B free-delivery experiment readout, and CFO capital allocation memo.
 
 ---
