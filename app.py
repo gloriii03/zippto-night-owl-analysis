@@ -148,7 +148,7 @@ def load_data(orders_file: str, exp_file: str) -> pd.DataFrame:
                 WHEN 'gurgaon' THEN 'Gurugram'
                 WHEN 'gurugram' THEN 'Gurugram'
                 WHEN 'mumbai' THEN 'Mumbai'
-                ELSE INITCAP(TRIM(city_clean))
+                ELSE UPPER(SUBSTR(TRIM(city_clean), 1, 1)) || LOWER(SUBSTR(TRIM(city_clean), 2))
             END AS city,
             CASE WHEN TRY_CAST(order_hour_ist AS INT) BETWEEN 0 AND 3 THEN 'Night (00-04)' ELSE 'Day (04-24)' END AS hour_band,
             TRY_CAST(order_hour_ist AS INT) AS order_hour,
