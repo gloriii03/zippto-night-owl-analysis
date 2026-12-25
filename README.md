@@ -2,8 +2,6 @@
 
 [![Live Dashboard](https://img.shields.io/badge/Streamlit-Live_Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://zippto-night-owl-analysis-03.streamlit.app/)
 [![Final Report](https://img.shields.io/badge/Google_Drive-Final_Report_PDF-4285F4?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/172Bu2-UKSEI65mLmX1VjS-Y7487lcKbN/view?usp=drive_link)
-![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![DuckDB](https://img.shields.io/badge/DuckDB-Parquet_Pipeline-FFF000?style=for-the-badge&logo=duckdb&logoColor=black)
  
 **Scope:** 16-week operational audit, post-launch Night Owl (`00:00–04:00` IST) unit economics, A/B free-delivery experiment readout, and CFO capital allocation memo.
 
@@ -62,18 +60,36 @@ Live at **[zippto-night-owl-analysis-03.streamlit.app](https://zippto-night-owl-
 ---
 
 ## 📂 Repository Structure
-
 ```text
 zippto-night-owl-analysis/
-├── app.py                             # Streamlit Executive Studio (presets, KPIs, waterfall, tabs, CSV export)
-├── requirements.txt                   # Cloud dependencies (streamlit, duckdb, pandas, plotly)
+├── app.py                                      # Streamlit Executive Studio (presets, KPIs, waterfall, tabs, CSV export)
+├── requirements.txt                            # Cloud deployment dependencies
+├── data/
+│   └── cleaned/
+│       └── experiment_assignment.parquet       # Cleaned A/B experiment assignment table
 ├── src/
-│   ├── 02_unit_economics.py           # M2 unit-economics & store-night overhead pipeline
-│   └── 03_questions_m3.py             # M3 automated verification for all 12 business questions
+│   ├── profile_data.py                         # Initial raw schema and anomaly profiling
+│   ├── 01_data_cleaning.py                     # M1 deduplication, IST timestamp & city normalization
+│   ├── 02_unit_economics.py                    # M2 contribution margin & store-night overhead modeling
+│   ├── 03_questions_m3.py                      # M3 automated verification for all 12 business questions
+│   └── 04_experiment_readout.py                # M4 A/B lift, SRM check, and weekly novelty analysis
 ├── sql/
-│   └── 03_m3_questions.sql            # Reproducible DuckDB SQL queries (Q1–Q12)
+│   └── 03_m3_questions.sql                     # Reproducible DuckDB SQL queries (Q1–Q12)
 └── report/
-    ├── cfo_memo.md                    # 1-page executive CFO memo & recommendations
-    ├── ai_judgment.md                 # M7 human ownership & AI verification log
-    ├── m2/orders_m2.parquet           # Curated unit-economics dataset powering app.py
-    └── m3/answers_12_questions.md     # Verified answers to all 12 business questions
+    ├── cfo_memo.md                             # 1-page executive CFO memo & recommendations
+    ├── ai_judgment.md                          # M7 human ownership & AI verification log
+    ├── data_quality_audit.md                   # Raw-to-clean reconciliation & anomaly log
+    ├── hour_by_source_ist.csv                  # Hourly distribution check across sources
+    ├── raw_profile.txt                         # Raw dataset profiling summary
+    ├── m2/
+    │   ├── orders_m2.parquet                   # Curated unit-economics dataset powering app.py
+    │   ├── margin_by_daypart.csv               # Day vs. Night unit-economics summary
+    │   ├── night_margin_by_city.csv            # City-level Night Owl margin breakdown
+    │   └── zero_order_store_nights.csv         # Idle store-nights unallocated overhead log
+    ├── m3/
+    │   ├── answers_12_questions.md             # Verified answers to all 12 business questions
+    │   └── answers_12_questions.csv            # Tabular Q1–Q12 verification output
+    └── m4/
+        ├── experiment_metrics.csv              # Control vs. free_delivery cohort metrics
+        ├── experiment_weekly_novelty.csv       # Week-over-week novelty decay readout
+        └── srm_check.txt                       # Sample Ratio Mismatch validation log
